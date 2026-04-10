@@ -1,0 +1,82 @@
+<style>
+    *{
+        margin: 0px;
+    }
+    body{
+        overflow-x: hidden;
+    }
+    
+    .con{
+        position: absolute;
+        width:1418px;
+        transform-origin: 0px 0px;
+    }
+    img{
+        position: relative;
+    }
+    
+    button{
+        position: absolute;
+        border: none;
+        background: url("../assets/img/common/transparent.png");
+        /* top:1973px; */
+        cursor: pointer;
+    }
+    
+    .click1{
+        left:70px;
+        top:1105px;
+        display: none;
+    }
+    .click2{
+        left:70px;
+        top:1790px;
+        display: none;
+    }
+
+    
+
+    *::-webkit-scrollbar {
+    width: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #414141;
+  }
+  *::-webkit-scrollbar-track {
+    background-color: grey;
+  }
+
+</style>
+<script src="../js/jquery-1.11.3.min.js" type="text/javascript"></script>
+
+<script>
+$(document).ready(function () {
+    resize();
+    $(window).on('resize', function () {
+        resize();
+    });
+});
+
+//이미지가 큰경우 아이폰에서 화면에 출력되지 않는 오류발생
+//이를 해결하기 위해 일정시간뒤 화면을 리로드
+function pageReload(){
+    location.reload();
+}
+
+function resize(){
+    var _width=$(".con").width();
+    var _innerWidth = self.innerWidth;
+    var _per=_innerWidth/_width;
+
+    $(".con").css("transform","scale("+_per+")");
+}
+</script>
+
+<body>
+    <div class="con">
+        <img src="../assets/img/modal/M_003.png"/>
+
+        <button class="click1" onclick="window.parent.pop('frame','../pop/video1.mp4','youtube')"><img src="../assets/img/modal/M_003_Click.png"></button>
+        <button class="click2" onclick="window.parent.pop('frame','../pop/video2.mp4','youtube')"><img src="../assets/img/modal/M_003_Click.png"></button>
+    </div>
+</body>

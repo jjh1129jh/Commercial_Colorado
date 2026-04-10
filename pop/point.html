@@ -1,0 +1,90 @@
+<style>
+    *{
+        margin: 0px;
+    }
+    body{
+        overflow-x: hidden;
+    }
+    
+    .con{
+        position: absolute;
+        width:1418px;
+        transform-origin: 0px 0px;
+    }
+    img{
+        position: relative;
+    }
+    
+    button{
+        position: absolute;
+        border: none;
+        background: url("../assets/img/common/transparent.png");
+        top:141px;
+    }
+    
+    .click1{
+        left:155px;
+    }
+    .click2{
+        left:170px;
+    }
+    .click1 > img{
+        cursor: pointer;
+    }
+
+    
+
+    *::-webkit-scrollbar {
+    width: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #414141;
+  }
+  *::-webkit-scrollbar-track {
+    background-color: grey;
+  }
+
+</style>
+<script src="../js/jquery-1.11.3.min.js" type="text/javascript"></script>
+
+<script>
+$(document).ready(function () {
+    resize();
+    $(window).on('resize', function () {
+        resize();
+    });
+    $(".click1").on({
+            mouseenter: function () {
+                $(this).find('img').attr("src", "../assets/img/modal/M_002_click_h.png");
+            },
+            mouseleave: function () {
+                $(this).find('img').attr("src", "../assets/img/modal/M_002_click.png");
+            }
+});
+});
+
+
+
+//이미지가 큰경우 아이폰에서 화면에 출력되지 않는 오류발생
+//이를 해결하기 위해 일정시간뒤 화면을 리로드
+function pageReload(){
+    location.reload();
+}
+
+function resize(){
+    var _width=$(".con").width();
+    var _innerWidth = self.innerWidth;
+    var _per=_innerWidth/_width;
+
+    $(".con").css("transform","scale("+_per+")");
+}
+
+</script>
+
+<body>
+    <div class="con">
+        <img src="../assets/img/modal/M_002.png"/>
+
+        <button class="click1" onclick="window.parent.pop('frame','./pdf/WinningPoint.htm')"><img src="../assets/img/modal/M_002_click.png"></button>
+    </div>
+</body>

@@ -1,0 +1,30 @@
+<style>
+    *{
+        margin: 0px;
+    }
+    *::-webkit-scrollbar {
+    width: 10px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background-color: #414141;
+    }
+    *::-webkit-scrollbar-track {
+      background-color: grey;
+    }
+    img{
+        position: relative;
+        width: 100%;
+        }   
+</style>
+<script>
+    //이미지가 큰경우 아이폰에서 화면에 출력되지 않는 오류발생
+    //이를 해결하기 위해 일정시간뒤 화면을 리로드
+    function pageReload(){
+        location.reload();
+    }
+</script>
+<img class="popText" src="../assets/img/modal/M_004_1.jpg" onclick="window.parent.pop('frame','https://www.youtube.com/embed/YEwWJGbZtsc','youtube')"/>
+<img class="popText" src="../assets/img/modal/M_004_2.jpg" onclick="window.parent.pop('frame','https://www.youtube.com/embed/w-PB2ow40_o','youtube')"/>
+<img class="popText" src="../assets/img/modal/M_004_3.jpg" onclick="window.parent.pop('frame','https://www.youtube.com/embed/FhdMUDq9Cug','youtube')"/>
+<img class="popText" src="../assets/img/modal/M_004_4.jpg" onclick="window.parent.pop('frame','https://www.youtube.com/embed/nBvxi_iEiFI','youtube')"/>
+<img class="popText" src="../assets/img/modal/M_004_5.jpg" onclick="window.parent.pop('frame','https://www.youtube.com/embed/RWPUAu5pmKs','youtube')"/>
